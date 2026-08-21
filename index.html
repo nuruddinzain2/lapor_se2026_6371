@@ -3,336 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lapor Belum Terdata · Sensus Ekonomi 2026</title>
+<title>Sensus Ekonomi 2026 · BPS Kota Banjarmasin</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📋%3C/text%3E%3C/svg%3E">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#FFF9F3 0%,#FFEDD5 100%);min-height:100vh}
+  html,body{height:100%;width:100%;overflow:hidden;background:#FFF9F3;font-family:sans-serif}
   
-  /* Header dengan Logo */
-  .header{
-    background:#fff;
-    box-shadow:0 2px 8px rgba(0,0,0,0.1);
-    padding:15px 0;
-    position:sticky;
-    top:0;
-    z-index:100;
-  }
-  .header-content{
-    max-width:1080px;
-    margin:0 auto;
-    padding:0 20px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-  }
-  .logo-bps{
-    height:50px;
-    width:auto;
-  }
-  .logo-se{
-    height:45px;
-    width:auto;
-  }
-  
-  /* Hero Section dengan Mascot */
-  .hero{
-    max-width:1080px;
-    margin:0 auto;
-    padding:40px 20px;
-    display:flex;
-    align-items:center;
-    gap:40px;
-    flex-wrap:wrap;
-  }
-  .hero-text{
-    flex:1;
-    min-width:300px;
-  }
-  .hero-badge{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    background:#DC2626;
-    color:#fff;
-    padding:8px 16px;
-    border-radius:50px;
-    font-weight:700;
-    font-size:14px;
-    margin-bottom:15px;
-  }
-  .hero-badge i{
-    font-size:18px;
-  }
-  .hero-title{
-    font-size:42px;
-    font-weight:900;
-    color:#C2410C;
-    line-height:1.1;
-    margin-bottom:25px;
-    text-transform:uppercase;
-  }
-  .hero-title span{
-    color:#FB923C;
-  }
-  .hero-subtitle{
-    font-size:18px;
-    color:#8C5A38;
-    line-height:1.6;
-    margin-bottom:30px;
-  }
-  .hero-mascot{
-    flex:none;
-    width:350px;
-    text-align:center;
-  }
-  .hero-mascot img{
-    max-width:100%;
-    height:auto;
-    filter:drop-shadow(0 10px 20px rgba(0,0,0,0.15));
-  }
-  
-  /* Info Cards */
-  .info-cards{
-    max-width:1080px;
-    margin:0 auto;
-    padding:0 20px 40px;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:20px;
-  }
-  .info-card{
-    background:#fff;
-    border:3px dashed #FB923C;
-    border-radius:16px;
-    padding:25px;
-    display:flex;
-    gap:15px;
-    align-items:flex-start;
-  }
-  .info-card-icon{
-    width:50px;
-    height:50px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:24px;
-    flex:none;
-  }
-  .info-card-icon.orange{background:#FFEDD5;color:#C2410C}
-  .info-card-icon.green{background:#DCFCE7;color:#16A34A}
-  .info-card-icon.blue{background:#DBEAFE;color:#2563EB}
-  .info-card-text{
-    flex:1;
-  }
-  .info-card-text h3{
-    font-size:16px;
-    font-weight:700;
-    color:#1F2937;
-    margin-bottom:8px;
-  }
-  .info-card-text p{
-    font-size:14px;
-    color:#6B7280;
-    line-height:1.6;
-  }
-  
-  /* Form Section */
-  .form-section{
-    background:#fff;
-    max-width:1080px;
-    margin:0 auto;
-    padding:40px 20px;
-    border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.1);
-  }
-  .form-header{
-    text-align:center;
-    margin-bottom:30px;
-  }
-  .form-header h2{
-    font-size:28px;
-    font-weight:800;
-    color:#1F2937;
-    margin-bottom:10px;
-  }
-  .form-header p{
-    color:#6B7280;
-    font-size:15px;
-  }
-  
-  /* Loading & Iframe */
+  /* Loading screen */
   #loader{
-    position:fixed;
-    inset:0;
-    background:linear-gradient(135deg,#FFF9F3 0%,#FFEDD5 100%);
-    z-index:9999;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
+    position:fixed;inset:0;background:#FFF9F3;z-index:9999;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
     transition:opacity .4s;
   }
   #loader.hidden{opacity:0;pointer-events:none}
   .spinner{
-    width:60px;
-    height:60px;
-    border:5px solid #F0DCC8;
-    border-top-color:#C2410C;
-    border-radius:50%;
-    animation:spin .8s linear infinite;
+    width:50px;height:50px;border:4px solid #F0DCC8;border-top-color:#C2410C;
+    border-radius:50%;animation:spin .8s linear infinite;
   }
   @keyframes spin{to{transform:rotate(360deg)}}
-  #loader p{
-    margin-top:20px;
-    color:#8C5A38;
-    font-weight:700;
-    font-size:16px;
-  }
+  #loader p{margin-top:18px;color:#8C5A38;font-weight:700;letter-spacing:.05em}
   
+  /* Iframe fullscreen */
   iframe{
-    width:100%;
-    min-height:800px;
-    border:0;
-    display:block;
-    background:#fff;
-    border-radius:12px;
-  }
-  
-  /* Footer Info */
-  .footer-info{
-    max-width:1080px;
-    margin:40px auto;
-    padding:0 20px 40px;
-    display:flex;
-    gap:20px;
-    flex-wrap:wrap;
-    align-items:center;
-  }
-  .footer-lock{
-    background:#FEF3C7;
-    border-left:5px solid #F59E0B;
-    padding:15px 20px;
-    border-radius:8px;
-    flex:1;
-    min-width:250px;
-  }
-  .footer-lock strong{
-    display:block;
-    color:#92400E;
-    font-size:14px;
-    margin-bottom:5px;
-  }
-  .footer-lock p{
-    color:#78350F;
-    font-size:12px;
-    line-height:1.5;
-  }
-  .footer-hashtag{
-    color:#C2410C;
-    font-weight:700;
-    font-size:16px;
-  }
-  
-  /* Responsive */
-  @media(max-width:768px){
-    .hero-title{font-size:28px}
-    .hero-mascot{width:100%;order:-1}
-    .hero-mascot img{max-width:250px}
-    .header-content{flex-direction:column;gap:10px}
-    .logo-bps,.logo-se{height:40px}
+    width:100%;height:100%;border:0;display:block;
+    background:#FFF9F3;
   }
 </style>
 </head>
 <body>
 
-<!-- Loading Screen -->
 <div id="loader">
   <div class="spinner"></div>
-  <p>Memuat formulir laporan…</p>
+  <p>Memuat aplikasi…</p>
 </div>
 
-<!-- Header dengan Logo -->
-<header class="header">
-  <div class="header-content">
-    <img src="bps-logo.png" alt="BPS Kota Banjarmasin" class="logo-bps">
-    <img src="se-logo.png" alt="Sensus Ekonomi 2026" class="logo-se">
-  </div>
-</header>
-
-<!-- Hero Section dengan Mascot -->
-<section class="hero">
-  <div class="hero-text">
-    <div class="hero-badge">
-      <i>📢</i>
-      <span>HALO WARGA !!! KOTA BANJARMASIN</span>
-    </div>
-    <h1 class="hero-title">
-      SUDAHKAH<br>
-      <span>PIAN DISENSUS?</span>
-    </h1>
-    <p class="hero-subtitle">
-      Pastikan KELUARGA, USAHA atau PERUSAHAAN pian telah tercatat dalam Sensus Ekonomi 2026. 
-      Jika belum didata, segera laporkan kepada kami!
-    </p>
-  </div>
-  <div class="hero-mascot">
-    <img src="mascot.png" alt="Mascot Sensus Ekonomi 2026">
-  </div>
-</section>
-
-<!-- Info Cards -->
-<section class="info-cards">
-  <div class="info-card">
-    <div class="info-card-icon orange">🏪</div>
-    <div class="info-card-text">
-      <h3>Usaha & Perusahaan</h3>
-      <p>Pastikan usaha atau perusahaan pian sudah tercatat dalam Sensus Ekonomi 2026</p>
-    </div>
-  </div>
-  <div class="info-card">
-    <div class="info-card-icon green"></div>
-    <div class="info-card-text">
-      <h3>Keluarga</h3>
-      <p>Keluarga pian juga perlu didata untuk kelengkapan statistik ekonomi</p>
-    </div>
-  </div>
-  <div class="info-card">
-    <div class="info-card-icon blue">👥</div>
-    <div class="info-card-text">
-      <h3>Belum Didata?</h3>
-      <p>Jika belum didata petugas, segera laporkan melalui formulir di bawah ini</p>
-    </div>
-  </div>
-</section>
-
-<!-- Form Section dengan Iframe -->
-<section class="form-section">
-  <div class="form-header">
-    <h2>📋 LAPORKAN SEKARANG</h2>
-    <p>Isi formulir di bawah ini untuk melaporkan keluarga/usaha yang belum terdata</p>
-  </div>
-  
-  <iframe 
-    id="app"
-    src="https://script.google.com/macros/s/AKfycbzsgtrgqb5YjHXkh9imZjKvHco95RP4aEQKGNccE0zdyQtkqCO9GretC_CS5e91jqIXMA/exec"
-    allow="clipboard-write; clipboard-read"
-    allowfullscreen
-    onload="document.getElementById('loader').classList.add('hidden')">
-  </iframe>
-</section>
-
-<!-- Footer Info -->
-<footer class="footer-info">
-  <div class="footer-lock">
-    <strong>🔒 Data Pian Dijamin Kerahasiaannya</strong>
-    <p>Sesuai UU Nomor 16 Tahun 1997 tentang Statistik</p>
-  </div>
-  <div class="footer-hashtag">
-    #MencatatEkonomiIndonesia
-  </div>
-</footer>
+<iframe 
+  id="app"
+  src="https://script.google.com/macros/s/AKfycbzsgtrgqb5YjHXkh9imZjKvHco95RP4aEQKGNccE0zdyQtkqCO9GretC_CS5e91jqIXMA/exec"
+  allow="clipboard-write; clipboard-read"
+  allowfullscreen
+  onload="document.getElementById('loader').classList.add('hidden')">
+</iframe>
 
 </body>
 </html>
